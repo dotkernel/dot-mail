@@ -7,7 +7,6 @@ namespace DotTest\Mail\Service;
 use Dot\Mail\Email;
 use Dot\Mail\Service\LogService;
 use DotTest\Mail\CommonTrait;
-use org\bovigo\vfs\vfsStream;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Mime\Address;
 
@@ -22,18 +21,7 @@ class LogServiceTest extends TestCase
 
     public function setUp(): void
     {
-        $this->fileSystem = vfsStream::setup('root', 0644, [
-            'log'  => ['mail'],
-            'data' => [
-                'mail' => [
-                    'attachments' => [
-                        'testPdfAttachment.pdf' => 'pdf content',
-                        'testXlsAttachment.xls' => 'xls content',
-                    ],
-                    'output'      => [],
-                ],
-            ],
-        ]);
+        $this->createFileSystem();
 
         $this->config     = $this->generateConfig();
         $this->logService = new LogService($this->config['dot_mail']);
@@ -64,7 +52,7 @@ class LogServiceTest extends TestCase
 
         $this->logService->sent($message);
 
-        $logFile = $this->fileSystem->url() . '/log/mail/sent.log';
+        $logFile = $this->temporaryDirectory . '/log/mail/sent.log';
         $this->assertTrue(is_file($logFile));
         $contents = file_get_contents($logFile);
         $this->assertIsString($contents);
@@ -77,7 +65,7 @@ class LogServiceTest extends TestCase
     public function testSentReturnsFalseWhenLogDirectoryCannotBeCreated(): void
     {
         // the "directory" of the target is an existing file, so it can be neither used nor created
-        $target     = $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf/sent.log';
+        $target     = $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf/sent.log';
         $logService = new LogService(['log' => ['sent' => $target]]);
         $message    = new Email();
 

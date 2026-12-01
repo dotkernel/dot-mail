@@ -12,20 +12,14 @@ use Dot\Mail\Options\MailOptions;
 use Dot\Mail\Service\MailServiceInterface;
 use DotTest\Mail\Fixture\InMemoryContainer;
 use DotTest\Mail\Fixture\RecordingTransport;
+use DotTest\Mail\Fixture\TemporaryDirectory;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Symfony\Component\Mime\Part\TextPart;
 
-use function dirname;
 use function file_get_contents;
-use function is_dir;
-use function is_file;
-use function rmdir;
-use function sys_get_temp_dir;
-use function uniqid;
-use function unlink;
 
 /**
  * Wires the package ConfigProvider into a plain PSR-11 container, the way any container consumes it:
@@ -33,15 +27,17 @@ use function unlink;
  */
 class ConfigProviderWiringTest extends TestCase
 {
+    private string $temporaryDirectory;
     private string $logFile;
     private RecordingTransport $transport;
     private InMemoryContainer $container;
 
     public function setUp(): void
     {
-        $this->logFile   = sys_get_temp_dir() . '/dot-mail-integration-' . uniqid() . '/sent.log';
-        $this->transport = new RecordingTransport();
-        $this->container = new InMemoryContainer();
+        $this->temporaryDirectory = TemporaryDirectory::create();
+        $this->logFile            = $this->temporaryDirectory . '/log/sent.log';
+        $this->transport          = new RecordingTransport();
+        $this->container          = new InMemoryContainer();
 
         $dependencies = (new ConfigProvider())()['dependencies'];
         foreach ($dependencies['factories'] as $name => $factory) {
@@ -76,12 +72,7 @@ class ConfigProviderWiringTest extends TestCase
 
     public function tearDown(): void
     {
-        if (is_file($this->logFile)) {
-            unlink($this->logFile);
-        }
-        if (is_dir(dirname($this->logFile))) {
-            rmdir(dirname($this->logFile));
-        }
+        TemporaryDirectory::remove($this->temporaryDirectory);
     }
 
     /**

@@ -16,7 +16,6 @@ use Dot\Mail\Service\MailService;
 use DotTest\Mail\CommonTrait;
 use DotTest\Mail\Fixture\InMemoryContainer;
 use ErrorException;
-use org\bovigo\vfs\vfsStream;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
@@ -37,18 +36,7 @@ class MailServiceFactoryTest extends TestCase
 
     public function setUp(): void
     {
-        $this->fileSystem = vfsStream::setup('root', 0644, [
-            'log'  => ['mail'],
-            'data' => [
-                'mail' => [
-                    'attachments' => [
-                        'testPdfAttachment.pdf' => 'pdf content',
-                        'testXlsAttachment.xls' => 'xls content',
-                    ],
-                    'output'      => [],
-                ],
-            ],
-        ]);
+        $this->createFileSystem();
 
         $this->config  = $this->generateConfig();
         $this->subject = new Subject();
@@ -69,7 +57,7 @@ class MailServiceFactoryTest extends TestCase
                     'files' => ['testPdfAttachment.pdf', 'testXlsAttachment.xls'],
                     'dir'   => [
                         'iterate'   => true,
-                        'path'      => $this->fileSystem->url() . '/data/mail/attachments',
+                        'path'      => $this->temporaryDirectory . '/data/mail/attachments',
                         'recursive' => true,
                     ],
                 ],

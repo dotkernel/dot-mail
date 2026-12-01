@@ -15,7 +15,6 @@ use Dot\Mail\Service\LogServiceInterface;
 use Dot\Mail\Service\MailService;
 use DotTest\Mail\CommonTrait;
 use DotTest\Mail\Fixture\RecordingTransport;
-use org\bovigo\vfs\vfsStream;
 use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
@@ -59,18 +58,7 @@ class MailServiceTest extends TestCase
             $mailOptions
         );
 
-        $this->fileSystem = vfsStream::setup('root', 0644, [
-            'log'  => ['mail'],
-            'data' => [
-                'mail' => [
-                    'attachments' => [
-                        'testPdfAttachment.pdf' => 'pdf content',
-                        'testXlsAttachment.xls' => 'xls content',
-                    ],
-                    'output'      => [],
-                ],
-            ],
-        ]);
+        $this->createFileSystem();
 
         $this->config = $this->generateConfig();
     }
@@ -110,9 +98,9 @@ class MailServiceTest extends TestCase
         $this->mailService->setSubject('Test Subject');
         $this->message->html('Body as string test');
 
-        $this->mailService->addAttachment($this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf');
+        $this->mailService->addAttachment($this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf');
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testXlsAttachment.xls',
+            $this->temporaryDirectory . '/data/mail/attachments/testXlsAttachment.xls',
             'spreadsheetName'
         );
 
@@ -136,8 +124,8 @@ class MailServiceTest extends TestCase
         $this->mailService->setSubject('Test Subject');
         $this->mailService->setBody($mimeMessage);
         $this->mailService->addAttachments([
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf',
-            $this->fileSystem->url() . '/data/mail/attachments/testXlsAttachment.xls',
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf',
+            $this->temporaryDirectory . '/data/mail/attachments/testXlsAttachment.xls',
         ]);
 
         $result = $this->mailService->attachFiles();
@@ -182,10 +170,10 @@ class MailServiceTest extends TestCase
         $this->message->html('<p>Test</p>');
 
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf'
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf'
         );
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testXlsAttachment.xls'
+            $this->temporaryDirectory . '/data/mail/attachments/testXlsAttachment.xls'
         );
 
         $this->mailService->attachFiles();
@@ -206,7 +194,7 @@ class MailServiceTest extends TestCase
         $this->message->html('<p>Single attachment</p>');
 
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf'
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf'
         );
 
         $this->mailService->attachFiles();
@@ -225,7 +213,7 @@ class MailServiceTest extends TestCase
         $this->message->html('<p>Test</p>');
 
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf'
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf'
         );
         $this->mailService->addAttachment('/nonexistent/file.pdf');
 
@@ -239,7 +227,7 @@ class MailServiceTest extends TestCase
         $this->message->html('<p>Test</p>');
 
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf',
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf',
             'custom-ticket.pdf'
         );
 
@@ -261,10 +249,10 @@ class MailServiceTest extends TestCase
         $this->mailService->setBody($textPart);
 
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf'
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf'
         );
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testXlsAttachment.xls'
+            $this->temporaryDirectory . '/data/mail/attachments/testXlsAttachment.xls'
         );
 
         $this->mailService->attachFiles();
@@ -284,10 +272,10 @@ class MailServiceTest extends TestCase
         $this->message->html('<p>Test nesting</p>');
 
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf'
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf'
         );
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testXlsAttachment.xls'
+            $this->temporaryDirectory . '/data/mail/attachments/testXlsAttachment.xls'
         );
 
         $this->mailService->attachFiles();
@@ -313,7 +301,7 @@ class MailServiceTest extends TestCase
         $this->mailService->setSubject('First');
         $this->message->html('First body');
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf'
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf'
         );
 
         $this->transportInterface
@@ -346,7 +334,7 @@ class MailServiceTest extends TestCase
         $this->mailService->setSubject('First');
         $this->message->html('First email');
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf'
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf'
         );
 
         $capturedSecondBody = null;
@@ -395,7 +383,7 @@ class MailServiceTest extends TestCase
         $this->message->html('Body');
         $this->message->addTo('first@example.com');
         $this->mailService->addAttachment(
-            $this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf'
+            $this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf'
         );
 
         $transport = $this->createMock(TransportInterface::class);
@@ -533,7 +521,7 @@ class MailServiceTest extends TestCase
 
     public function testDirectoryAttachmentsAreCollectedAtSendTime(): void
     {
-        $dir = $this->fileSystem->url() . '/data/mail/attachments';
+        $dir = $this->temporaryDirectory . '/data/mail/attachments';
         file_put_contents($dir . '/.gitkeep', '');
         mkdir($dir . '/nested');
         file_put_contents($dir . '/nested/nested.txt', 'nested');
@@ -573,7 +561,7 @@ class MailServiceTest extends TestCase
 
     public function testRecursiveDirectoryAttachments(): void
     {
-        $dir = $this->fileSystem->url() . '/data/mail/attachments';
+        $dir = $this->temporaryDirectory . '/data/mail/attachments';
         mkdir($dir . '/nested');
         file_put_contents($dir . '/nested/nested.txt', 'nested');
 
@@ -601,7 +589,7 @@ class MailServiceTest extends TestCase
 
     public function testHiddenDirectoriesAreNotAttached(): void
     {
-        $dir = $this->fileSystem->url() . '/data/mail/attachments';
+        $dir = $this->temporaryDirectory . '/data/mail/attachments';
         mkdir($dir . '/.git');
         file_put_contents($dir . '/.git/config', 'secret');
         mkdir($dir . '/nested');
@@ -664,7 +652,7 @@ class MailServiceTest extends TestCase
         $this->message->addTo('to@example.com');
 
         $this->mailService->setBody(new TextPart('plain body'));
-        $this->mailService->addAttachment($this->fileSystem->url() . '/data/mail/attachments/testPdfAttachment.pdf');
+        $this->mailService->addAttachment($this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf');
         $this->mailService->send();
 
         $this->assertCount(1, $transport->sent);

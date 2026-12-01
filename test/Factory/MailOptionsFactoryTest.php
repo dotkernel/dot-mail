@@ -9,7 +9,6 @@ use Dot\Mail\Factory\MailOptionsFactory;
 use Dot\Mail\Options\MailOptions;
 use DotTest\Mail\CommonTrait;
 use DotTest\Mail\Fixture\InMemoryContainer;
-use org\bovigo\vfs\vfsStream;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -21,18 +20,7 @@ class MailOptionsFactoryTest extends TestCase
 
     public function setUp(): void
     {
-        $this->fileSystem = vfsStream::setup('root', 0644, [
-            'log'  => ['mail'],
-            'data' => [
-                'mail' => [
-                    'attachments' => [
-                        'testPdfAttachment.pdf' => 'pdf content',
-                        'testXlsAttachment.xls' => 'xls content',
-                    ],
-                    'output'      => [],
-                ],
-            ],
-        ]);
+        $this->createFileSystem();
 
         $this->config = $this->generateConfig();
     }

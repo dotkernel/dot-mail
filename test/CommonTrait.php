@@ -4,31 +4,40 @@ declare(strict_types=1);
 
 namespace DotTest\Mail;
 
-use org\bovigo\vfs\vfsStream;
-use org\bovigo\vfs\vfsStreamDirectory;
+use DotTest\Mail\Fixture\TemporaryDirectory;
+
+use function file_put_contents;
+use function mkdir;
 
 trait CommonTrait
 {
     /** @var array<string, mixed> */
     protected array $config;
-    protected vfsStreamDirectory $fileSystem;
+    protected string $temporaryDirectory;
 
-    public function setup(): void
+    public function setUp(): void
     {
-        $this->fileSystem = vfsStream::setup('root', 0644, [
-            'log'  => ['mail'],
-            'data' => [
-                'mail' => [
-                    'attachments' => [
-                        'testPdfAttachment.pdf' => 'pdf content',
-                        'testXlsAttachment.xls' => 'xls content',
-                    ],
-                    'output'      => [],
-                ],
-            ],
-        ]);
+        $this->createFileSystem();
 
         $this->config = $this->generateConfig();
+    }
+
+    public function tearDown(): void
+    {
+        TemporaryDirectory::remove($this->temporaryDirectory);
+    }
+
+    /**
+     * Creates the log directory and two attachment files in a new temporary directory.
+     */
+    protected function createFileSystem(): void
+    {
+        $this->temporaryDirectory = TemporaryDirectory::create();
+
+        mkdir($this->temporaryDirectory . '/log');
+        mkdir($this->temporaryDirectory . '/data/mail/attachments', 0o777, true);
+        file_put_contents($this->temporaryDirectory . '/data/mail/attachments/testPdfAttachment.pdf', 'pdf content');
+        file_put_contents($this->temporaryDirectory . '/data/mail/attachments/testXlsAttachment.xls', 'xls content');
     }
 
     /**
@@ -37,11 +46,6 @@ trait CommonTrait
     public function getConfig(): array
     {
         return $this->config;
-    }
-
-    public function getFileSystem(): vfsStreamDirectory
-    {
-        return $this->fileSystem;
     }
 
     /**
@@ -70,7 +74,7 @@ trait CommonTrait
                                 'files' => [],
                                 'dir'   => [
                                     'iterate'   => false,
-                                    'path'      => $this->fileSystem->url() . '/data/mail/attachments',
+                                    'path'      => $this->temporaryDirectory . '/data/mail/attachments',
                                     'recursive' => false,
                                 ],
                             ],
@@ -104,7 +108,7 @@ trait CommonTrait
                 ],
                 // option to log the SENT emails
                 'log' => [
-                    'sent' => $this->fileSystem->url() . '/log/mail/sent.log',
+                    'sent' => $this->temporaryDirectory . '/log/mail/sent.log',
                 ],
             ],
         ];

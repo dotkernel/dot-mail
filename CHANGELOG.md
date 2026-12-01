@@ -44,6 +44,7 @@
 - **BC:** `AbstractMailFactory`, `MailServiceAbstractFactory` and `MailOptionsAbstractFactory`, and the `abstract_factories` entry in `ConfigProvider`.
 - The `laminas/laminas-servicemanager` requirement. Applications using Laminas Service Manager require it themselves.
 - The `dotkernel/dot-event` requirement.
+- The dev dependency `mikey179/vfsstream`. The tests use a temporary directory on the real file system.
 
 ### Fixed
 
