@@ -17,6 +17,19 @@
         <meta name="docsearch:language" content="en">
         <meta name="docsearch:component" content="dot-mail">
 
+        <meta property="og:title"        content="Dotkernel Documentation"/>
+        <meta property="og:description"  content="Official Dotkernel documentation covering APIs, Admin, Queue, developer tools, packages, and modern PHP application development"/>
+        <meta property="og:image"        content="https://docs.dotkernel.org/img/open-graph/twitter-card-docs.png"/>
+        <meta property="og:type"         content="website"/>
+        <meta property="og:site_name"    content="Dotkernel Documentation"/>
+        <meta property="og:url"          content="https://docs.dotkernel.org/"/>
+        <meta property="og:locale"       content="en_US"/>
+        <meta name="twitter:card"        content="summary_large_image"/>
+        <meta name="twitter:site"        content="@dotkernel"/>
+        <meta name="twitter:title"       content="Dotkernel Documentation"/>
+        <meta name="twitter:description" content="Official Dotkernel documentation covering APIs, Admin, Queue, developer tools, packages, and modern PHP application development"/>
+        <meta name="twitter:image"       content="https://docs.dotkernel.org/img/open-graph/twitter-card-docs.png"/>
+
         
         <link rel="canonical" href="https://docs.dotkernel.org/dot-mail/v4/configuration/">
         
@@ -34,108 +47,106 @@
     <body data-bs-spy="scroll" data-bs-target=".toc" data-bs-offset="100">
 
         
-        <nav class="navbar navbar-expand-lg bg-body-tertiary bg-light dk-nav py-3" data-bs-theme="light">
-    <div class="container justify-content-between">
-        <div class="dk-nav-icon d-flex align-items-center">
-            <a class="navbar-brand" href="https://docs.dotkernel.org/">
-                <img alt="Dotkernel Logo" class="d-inline-block align-text-top" height="50"
-                     src="https://docs.dotkernel.org//img/dk_logomark_white.svg" width="45"/>
-            </a>
+        <nav class="navbar navbar-expand-lg dk-docs-nav py-2" data-bs-theme="dark">
+    <div class="container-fluid dk-docs-nav__inner">
+        <a class="navbar-brand dk-docs-nav__brand" href="https://docs.dotkernel.org/">
+            <img alt="Dotkernel" class="d-inline-block align-text-top" height="28"
+                 src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" width="152"/>
+        </a>
 
-            <div class="dk-nav-icon-items">
-                <span style="font-size: 12px; line-height: 13px">Dotkernel Documentation</span>
+        <ul class="dk-docs-nav__projects list-unstyled d-none d-lg-flex align-items-center mb-0">
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/frontend-documentation/">Frontend</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+            </li>
+            
+            <li class="dk-docs-nav__projects-item--active">
+                <a href="https://docs.dotkernel.org/packages/">Packages</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/development/">Development</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/headless-documentation/">Headless Platform</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+            </li>
+            
+        </ul>
 
-                <div class="dropdown" data-bs-theme="light">
-                    <span class="fw-bold dropdown-toggle dk-pkg-name" data-bs-toggle="dropdown" aria-expanded="false">Packages</span>
-                    <ul class="dropdown-menu">
-                        
-                        <li class="dropdown-item ">
-                            <a href="https://docs.dotkernel.org/api-documentation/" class="nav-link d-flex gap-4 align-items-center">
-                                <i class="bi bi-arrow-return-right text-primary"></i>
-                                <div class="py-1">
-                                    <span class="fw-bold d-block">API</span>
-                                </div>
-                            </a>
-                        </li>
-                        
-                        <li class="dropdown-item ">
-                            <a href="https://docs.dotkernel.org/admin-documentation/" class="nav-link d-flex gap-4 align-items-center">
-                                <i class="bi bi-arrow-return-right text-primary"></i>
-                                <div class="py-1">
-                                    <span class="fw-bold d-block">Admin</span>
-                                </div>
-                            </a>
-                        </li>
-                        
-                        <li class="dropdown-item ">
-                            <a href="https://docs.dotkernel.org/frontend-documentation/" class="nav-link d-flex gap-4 align-items-center">
-                                <i class="bi bi-arrow-return-right text-primary"></i>
-                                <div class="py-1">
-                                    <span class="fw-bold d-block">Frontend</span>
-                                </div>
-                            </a>
-                        </li>
-                        
-                        <li class="dropdown-item ">
-                            <a href="https://docs.dotkernel.org/light-documentation/" class="nav-link d-flex gap-4 align-items-center">
-                                <i class="bi bi-arrow-return-right text-primary"></i>
-                                <div class="py-1">
-                                    <span class="fw-bold d-block">Light</span>
-                                </div>
-                            </a>
-                        </li>
-                        
-                        <li class="dropdown-item ">
-                            <a href="https://docs.dotkernel.org/queue-documentation/" class="nav-link d-flex gap-4 align-items-center">
-                                <i class="bi bi-arrow-return-right text-primary"></i>
-                                <div class="py-1">
-                                    <span class="fw-bold d-block">Queue</span>
-                                </div>
-                            </a>
-                        </li>
-                        
-                        <li class="dropdown-item bg-dark-subtle">
-                            <a href="https://docs.dotkernel.org/packages/" class="nav-link d-flex gap-4 align-items-center">
-                                <i class="bi bi-arrow-return-right text-primary"></i>
-                                <div class="py-1">
-                                    <span class="fw-bold d-block">Packages</span>
-                                </div>
-                            </a>
-                        </li>
-                        
-                        <li class="dropdown-item ">
-                            <a href="https://docs.dotkernel.org/development/" class="nav-link d-flex gap-4 align-items-center">
-                                <i class="bi bi-arrow-return-right text-primary"></i>
-                                <div class="py-1">
-                                    <span class="fw-bold d-block">Development</span>
-                                </div>
-                            </a>
-                        </li>
-                        
-                        <li class="dropdown-item ">
-                            <a href="https://docs.dotkernel.org/headless-documentation/" class="nav-link d-flex gap-4 align-items-center">
-                                <i class="bi bi-arrow-return-right text-primary"></i>
-                                <div class="py-1">
-                                    <span class="fw-bold d-block">Headless Platform</span>
-                                </div>
-                            </a>
-                        </li>
-                        
-                    </ul>
-                </div>
-            </div>
-        </div>
+        <div class="flex-grow-1"></div>
+
+        <a href="#" class="dk-docs-nav__search d-none d-md-flex align-items-center" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal" title="Open search">
+            <i class="bi bi-search"></i>
+            <span>Search docs</span>
+            <span class="dk-docs-nav__search-key">/</span>
+        </a>
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbarText">
+        <div class="collapse navbar-collapse flex-grow-0" id="navbarText">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 dk-docs-nav__projects dk-docs-nav__projects--collapsed d-lg-none">
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/frontend-documentation/">Frontend</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+                </li>
+                
+                <li class="dk-docs-nav__projects-item--active">
+                    <a href="https://docs.dotkernel.org/packages/">Packages</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/development/">Development</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/headless-documentation/">Headless Platform</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+                </li>
+                
+            </ul>
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-<!--                <li class="nav-item">-->
-<!--                    <a href="#" class="nav-link fw-bold text-white" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal" title="Open search">-->
-<!--                        <i class="bi bi-search"></i> Search-->
-<!--                    </a>-->
-<!--                </li>-->
                 <li class="nav-item">
                     <a class="nav-link fw-bold text-white" href="https://github.com/dotkernel/dot-mail" title="Go to dot-mail repository" target="_blank">
                         <i class="bi bi-github"></i>
@@ -147,12 +158,12 @@
     
     <div class="version-selector">
         <div class="btn-group">
-            <button type="button" class="btn dropdown-toggle bg-light" data-toggle="dropdown" data-display="static" aria-haspopup="true" aria-expanded="false" id="version-selector-dropdown">
+            <button type="button" class="btn dropdown-toggle bg-light" data-bs-toggle="dropdown" data-bs-display="static" aria-haspopup="true" aria-expanded="false" id="version-selector-dropdown">
                 
                     v4
                 
             </button>
-            <div class="dropdown-menu dropdown-menu-right dropdown-menu-lg-left" aria-labelledby="version-selector-dropdown">
+            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="version-selector-dropdown">
                 
                 
                 <a href="../../v5/overview/" class="dropdown-item">
@@ -182,34 +193,9 @@
 </nav>
 
         
-        <div class="container">
-    <nav aria-label="breadcrumb" class="nav_breadcrumb">
-        <ol class="breadcrumb">
-            
-                <li class="breadcrumb-item"><a href="https://docs.dotkernel.org/">Overview</a></li>
-                
-
-                
-                    <li class="breadcrumb-item"><a href="../..">dot-mail</a></li>
-
-                    
-                        
-                            
-                            
-                        
-                    
-
-                    <li class="breadcrumb-item active" aria-current="page">Configuration</li>
-                
-            
-        </ol>
-    </nav>
-</div>
-
-        
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-3 right_sidebar">
+        <div class="container-fluid docs-shell">
+            <div class="row gx-0">
+                <div class="col-lg-3 col-xl-2 right_sidebar">
                     
                     
     <div class="subnavigation hidden-print">
@@ -269,33 +255,31 @@
     </div>
 
                     
-
-                    
-                    
-                    
-    
-
-    
-    
-        <div class="toc">
-            <h6 class="toc__headline">On this page</h6>
-            <ul class="toc__list">
-            
-                <li class="toc__entry">
-                    <a href="#transport-configuration" class="toc__link nav-link">Transport configuration</a>
-                </li>
-            
-                <li class="toc__entry">
-                    <a href="#logging-configuration" class="toc__link nav-link">Logging configuration</a>
-                </li>
-            
-            </ul>
-        </div>
-    
-
-                    
                 </div>
-                <div class="col-lg-9 main_docs">
+                <div class="col-lg-9 col-xl-8 main_docs">
+                    
+                    <nav aria-label="breadcrumb" class="nav_breadcrumb">
+    <ol class="breadcrumb">
+        
+            <li class="breadcrumb-item"><a href="https://docs.dotkernel.org/">Overview</a></li>
+            
+
+            
+                <li class="breadcrumb-item"><a href="../..">dot-mail</a></li>
+
+                
+                    
+                        
+                        
+                    
+                
+
+                <li class="breadcrumb-item active" aria-current="page">Configuration</li>
+            
+        
+    </ol>
+</nav>
+
                     
                     
 
@@ -310,6 +294,46 @@
 
 
     
+    
+
+    
+    
+        
+        
+            
+        
+        
+        <div class="md-actions-bar">
+            <div class="md-actions">
+                <button type="button" class="md-actions-toggle" aria-haspopup="true" aria-expanded="false"
+                        onclick="toggleMdActionsMenu(this)">
+                    <span class="md-actions-toggle-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h9l7 7v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M13 4v6h6"/></svg>
+                        <span>Copy Page</span>
+                    </span>
+                    <span class="md-actions-toggle-chev">
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="md-actions-menu" role="menu">
+                    <button type="button" class="md-actions-item" role="menuitem" data-copy-url="../configuration.md"
+                            onclick="copyMarkdownPage(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                        <span class="label">Copy Page (as Markdown)</span>
+                    </button>
+                    <a href="../configuration.md" target="_blank" rel="alternate noopener noreferrer" type="text/markdown"
+                       class="md-actions-item" role="menuitem" title="View the Markdown source of this page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h9l7 7v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M13 4v6h6"/><path d="M8 15h8M8 11h4"/></svg>
+                        <span class="label">View as Markdown</span>
+                    </a>
+                    <a href="https://claude.ai/new?q=Read%20from%20https%3A//docs.dotkernel.org/dot-mail/v4/configuration.md%20so%20I%20can%20ask%20questions%20about%20it." target="_blank" rel="noopener noreferrer"
+                       class="md-actions-item" role="menuitem" title="Open this page in Claude">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>
+                        <span class="label">Open in Claude</span>
+                    </a>
+                </div>
+            </div>
+        </div>
     
 
     <h1 id="configuration">Configuration</h1>
@@ -388,114 +412,74 @@ To enable it, make sure that your <code>mail.local.php</code> has the below <cod
 
                     
                 </div>
+
+                
+                
+                <div class="col-xl-2 d-none d-xl-block page_toc">
+                    
+    
+
+    
+    
+        <div class="toc">
+            <h6 class="toc__headline">On this page</h6>
+            <ul class="toc__list">
+            
+                <li class="toc__entry">
+                    <a href="#transport-configuration" class="toc__link nav-link">Transport configuration</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#logging-configuration" class="toc__link nav-link">Logging configuration</a>
+                </li>
+            
+            </ul>
+        </div>
+    
+
+                </div>
+                
             </div>
         </div>
 
         
-        <footer class="footer">
-    <div class="container">
-        <hr class="mb-5" />
-
-        <div class="row">
-            <div class="col-md-9">
-                <div class="row">
-                    <div class="col-lg-4 col-md-6 dk_widget">
-                        <p class="ms-0">API</p>
-
-                        <a href="https://docs.dotkernel.org/api-documentation/">
-                            <i class="bi bi-arrow-return-right"></i>
-                            Dotkernel web starter project suitable for building RESTful APIs
-                        </a>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 dk_widget">
-                        <p class="ms-0">Admin</p>
-
-                        <a href="https://docs.dotkernel.org/admin-documentation/">
-                            <i class="bi bi-arrow-return-right"></i>
-                            Dotkernel web starter project suitable for admin applications
-                        </a>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 dk_widget">
-                        <p class="ms-0">Frontend</p>
-
-                        <a href="https://docs.dotkernel.org/frontend-documentation/">
-                            <i class="bi bi-arrow-return-right"></i>
-                            Dotkernel web starter project suitable for frontend applications
-                        </a>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 dk_widget">
-                        <p class="ms-0">Light</p>
-
-                        <a href="https://docs.dotkernel.org/light-documentation/">
-                            <i class="bi bi-arrow-return-right"></i>
-                            Dotkernel web starter project suitable for generating a simple website
-                        </a>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 dk_widget">
-                        <p class="ms-0">Dotkernel Packages</p>
-
-                        <a href="https://docs.dotkernel.org/packages/">
-                            <i class="bi bi-arrow-return-right"></i>
-                            Dotkernel packages offering a wide range of tools
-                        </a>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 dk_widget">
-                        <p class="ms-0">Development environment</p>
-
-                        <a href="https://docs.dotkernel.org/development/">
-                            <i class="bi bi-arrow-return-right"></i>
-                            Install PHP, Apache, MariaDB, Composer, PhpMyAdmin, Node.js and Git on WSL2
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3 pt-3 mt-1">
-                <ul class="support__list row">
-                    <li class="support__list-item col-lg-6 mb-md-3">
-                        <a href="https://github.com/dotkernel" class="support__link" title="GitHub" target="_blank">
-                            <i class="bi bi-github"></i> GitHub
-                        </a>
-                    </li>
-                    <li class="support__list-item col-lg-6 mb-md-3">
-                        <a href="https://dotkernel.slack.com" class="support__link" title="Chat" target="_blank">
-                            <i class="bi bi-slack"></i> Slack
-                        </a>
-                    </li>
-                    <li class="support__list-item col-lg-6 mb-md-3">
-                        <a href="https://twitter.com/dotkernel" class="support__link" title="X (Twitter)" target="_blank">
-                            <i class="bi bi-twitter-x"></i> Twitter
-                        </a>
-                    </li>
-                    <li class="support__list-item col-lg-6 mb-md-3">
-                        <a href="https://www.dotkernel.com/blog/" class="support__link" title="Blog" target="_blank">
-                            <i class="bi bi-file-post"></i> Blog
-                        </a>
-                    </li>
-                    <li class="support__list-item col-lg-6 mb-md-3">
-                        <a href="https://www.dotkernel.com/feed/" class="support__link" title="Blog feed" target="_blank">
-                            <i class="bi bi-rss-fill"></i> Feed
-                        </a>
-                    </li>
-                    <li class="support__list-item col-lg-6 mb-md-3">
-                        <a href="https://github.com/orgs/dotkernel/discussions" class="support__link" title="Blog feed" target="_blank">
-                            <i class="bi bi-chat-left-text"></i> Discussions
-                        </a>
-                    </li>
-                </ul>
-            </div>
+        <footer class="dk-home-footer">
+    <div class="dk-home-footer__grid">
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Products</div>
+            <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+            <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+            <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+            <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
         </div>
-
-        <hr class="mt-5" />
-
-        <div class="footer_copy">
-            &#169; Copyright Dotkernel <span id="current-year"></span>. All rights reserved.
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Resources</div>
+            <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+            <a href="https://docs.dotkernel.org/headless-documentation/">Architecture</a>
+            <a href="https://www.dotkernel.com/dotkernel-packages-oss-lifecycle/">Packages Lifecycle</a>
+            <a href="https://docs.dotkernel.org/development/">WSL2 Dev Stack</a>
         </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">More</div>
+            <a href="https://www.dotkernel.com/">Categories</a>
+            <a href="https://www.dotkernel.com/blog/">Blog</a>
+            <a href="https://github.com/orgs/dotkernel/discussions">Discussion</a>
+            <a href="https://www.dotkernel.com/about/">About</a>
+            <a href="https://www.dotkernel.com/contact/">Contact us</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Follow</div>
+            <a href="https://github.com/dotkernel" target="_blank">GitHub</a>
+            <a href="https://www.dotkernel.com/feed/" target="_blank">Dotkernel RSS Feed</a>
+            <div class="dk-home-footer__note">Open-source tooling supported by JetBrains.</div>
+        </div>
+    </div>
+
+    <div class="dk-home-footer__bottom">
+        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel Logo" width="112" height="21" style="opacity:.75" />
+        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine - for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
+        <div class="flex-grow-1"></div>
+        <div class="dk-home-footer__copyright">&#169; Copyright Dotkernel <span id="current-year"></span>. All rights reserved.</div>
     </div>
 </footer>
 
@@ -503,17 +487,9 @@ To enable it, make sure that your <code>mail.local.php</code> has the below <cod
             let base_url = '../..',
                 project  = "packages",
                 siteName = 'dot-mail';
-
-                document.addEventListener("DOMContentLoaded", function() {
-                    document.querySelectorAll('.subnavigation__link').forEach(function(link) {
-                        if (link.getAttribute('href') === './') {
-                            link.parentNode.parentNode.classList.add('show');
-                        }
-                    });
-                });
         </script>
-<!--        -->
-<!--        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">
+        
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -530,6 +506,6 @@ To enable it, make sure that your <code>mail.local.php</code> has the below <cod
             </div>
         </div>
     </div>
-</div>-->
+</div>
     </body>
 </html>
