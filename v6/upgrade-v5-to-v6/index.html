@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="description" content="Dotkernel's mail service">
+        
+        
+
+        
+        
+            
+        
+        <meta name="docsearch:version" content="6.0.0,latest">
+        <meta name="docsearch:language" content="en">
+        <meta name="docsearch:component" content="dot-mail">
+
+        <meta property="og:title"        content="Dotkernel Documentation"/>
+        <meta property="og:description"  content="Official Dotkernel documentation covering APIs, Admin, Queue, developer tools, packages, and modern PHP application development"/>
+        <meta property="og:image"        content="https://docs.dotkernel.org/img/open-graph/twitter-card-docs.png"/>
+        <meta property="og:type"         content="website"/>
+        <meta property="og:site_name"    content="Dotkernel Documentation"/>
+        <meta property="og:url"          content="https://docs.dotkernel.org/"/>
+        <meta property="og:locale"       content="en_US"/>
+        <meta name="twitter:card"        content="summary_large_image"/>
+        <meta name="twitter:site"        content="@dotkernel"/>
+        <meta name="twitter:title"       content="Dotkernel Documentation"/>
+        <meta name="twitter:description" content="Official Dotkernel documentation covering APIs, Admin, Queue, developer tools, packages, and modern PHP application development"/>
+        <meta name="twitter:image"       content="https://docs.dotkernel.org/img/open-graph/twitter-card-docs.png"/>
+
+        
+        <link rel="canonical" href="https://docs.dotkernel.org/dot-mail/v6/upgrade-v5-to-v6/">
+        
+        <link rel="shortcut icon" href="https://docs.dotkernel.org/img/dk_docs_favicon_white.svg">
+
+        <title>Upgrade from v5 to v6 - dot-mail - Dotkernel Documentation</title>
+
+        <link rel="stylesheet" href="https://docs.dotkernel.org/css/bootstrap.css">
+        <link rel="stylesheet" href="https://docs.dotkernel.org/css/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="https://docs.dotkernel.org/css/docs.css">
+        <script src="https://docs.dotkernel.org/js/bootstrap.js" defer></script>
+        <script src="https://docs.dotkernel.org/js/docs.js" defer></script>
+        <script src="https://docs.dotkernel.org/js/scripts.js" defer></script>
+    </head>
+    <body data-bs-spy="scroll" data-bs-target=".toc" data-bs-offset="100">
+
+        
+        <nav class="navbar navbar-expand-lg dk-docs-nav py-2" data-bs-theme="dark">
+    <div class="container-fluid dk-docs-nav__inner">
+        <a class="navbar-brand dk-docs-nav__brand" href="https://docs.dotkernel.org/">
+            <img alt="Dotkernel" class="d-inline-block align-text-top" height="28"
+                 src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" width="152"/>
+        </a>
+
+        <ul class="dk-docs-nav__projects list-unstyled d-none d-lg-flex align-items-center mb-0">
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/frontend-documentation/">Frontend</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+            </li>
+            
+            <li class="dk-docs-nav__projects-item--active">
+                <a href="https://docs.dotkernel.org/packages/">Packages</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/development/">Development</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/headless-documentation/">Headless Platform</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+            </li>
+            
+        </ul>
+
+        <div class="flex-grow-1"></div>
+
+        <a href="#" class="dk-docs-nav__search d-none d-md-flex align-items-center" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal" title="Open search">
+            <i class="bi bi-search"></i>
+            <span>Search docs</span>
+            <span class="dk-docs-nav__search-key">/</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse flex-grow-0" id="navbarText">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 dk-docs-nav__projects dk-docs-nav__projects--collapsed d-lg-none">
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/frontend-documentation/">Frontend</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+                </li>
+                
+                <li class="dk-docs-nav__projects-item--active">
+                    <a href="https://docs.dotkernel.org/packages/">Packages</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/development/">Development</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/headless-documentation/">Headless Platform</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+                </li>
+                
+            </ul>
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link fw-bold text-white" href="https://github.com/dotkernel/dot-mail" title="Go to dot-mail repository" target="_blank">
+                        <i class="bi bi-github"></i>
+                        GitHub
+                    </a>
+                </li>
+                <li class="nav-item">
+                    
+    
+    <div class="version-selector">
+        <div class="btn-group">
+            <button type="button" class="btn dropdown-toggle bg-light" data-bs-toggle="dropdown" data-bs-display="static" aria-haspopup="true" aria-expanded="false" id="version-selector-dropdown">
+                
+                    v6
+                
+            </button>
+            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="version-selector-dropdown">
+                
+                
+                <a href="../overview/" class="dropdown-item active">
+                    
+                        v6 (latest)
+                    
+                </a>
+                
+                
+                
+                <a href="../../v5/overview/" class="dropdown-item">
+                    
+                        v5
+                    
+                </a>
+                
+                
+                
+                <a href="../../v4/overview/" class="dropdown-item">
+                    
+                        v4
+                    
+                </a>
+                
+                
+            </div>
+        </div>
+    </div>
+    
+
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+        
+        <div class="container-fluid docs-shell">
+            <div class="row gx-0">
+                <div class="col-lg-3 col-xl-2 right_sidebar">
+                    
+                    
+    <div class="subnavigation hidden-print">
+<!--        <h4 class="subnavigation__title">-->
+<!--            <a href="../..">dot-mail</a>-->
+<!--        </h4>-->
+
+        <h5 class="subnavigation__title">Table of Contents</h5>
+
+        <ul class="subnavigation__list">
+            
+
+                
+                
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../overview/" class="subnavigation__link">Overview</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../installation/" class="subnavigation__link">Installation</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../configuration/" class="subnavigation__link">Configuration</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../usage/" class="subnavigation__link">Usage</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../transports/" class="subnavigation__link">Transports</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item subnavigation__list-item--active">
+    <a href="./" class="subnavigation__link">Upgrade from v5 to v6</a>
+</li>
+
+                    
+                
+            
+
+                
+                
+
+                    
+                    
+                
+            
+
+                
+                
+
+                    
+                    
+                
+            
+        </ul>
+    </div>
+
+                    
+                </div>
+                <div class="col-lg-9 col-xl-8 main_docs">
+                    
+                    <nav aria-label="breadcrumb" class="nav_breadcrumb">
+    <ol class="breadcrumb">
+        
+            <li class="breadcrumb-item"><a href="https://docs.dotkernel.org/">Overview</a></li>
+            
+
+            
+                <li class="breadcrumb-item"><a href="../..">dot-mail</a></li>
+
+                
+                    
+                        
+                        
+                    
+                
+
+                <li class="breadcrumb-item active" aria-current="page">Upgrade from v5 to v6</li>
+            
+        
+    </ol>
+</nav>
+
+                    
+                    
+
+
+
+
+    
+    
+
+    
+    
+        
+        
+            
+        
+        
+        <div class="md-actions-bar">
+            <div class="md-actions">
+                <button type="button" class="md-actions-toggle" aria-haspopup="true" aria-expanded="false"
+                        onclick="toggleMdActionsMenu(this)">
+                    <span class="md-actions-toggle-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h9l7 7v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M13 4v6h6"/></svg>
+                        <span>Copy Page</span>
+                    </span>
+                    <span class="md-actions-toggle-chev">
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="md-actions-menu" role="menu">
+                    <button type="button" class="md-actions-item" role="menuitem" data-copy-url="../upgrade-v5-to-v6.md"
+                            onclick="copyMarkdownPage(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                        <span class="label">Copy Page (as Markdown)</span>
+                    </button>
+                    <a href="../upgrade-v5-to-v6.md" target="_blank" rel="alternate noopener noreferrer" type="text/markdown"
+                       class="md-actions-item" role="menuitem" title="View the Markdown source of this page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h9l7 7v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M13 4v6h6"/><path d="M8 15h8M8 11h4"/></svg>
+                        <span class="label">View as Markdown</span>
+                    </a>
+                    <a href="https://claude.ai/new?q=Read%20from%20https%3A//docs.dotkernel.org/dot-mail/v6/upgrade-v5-to-v6.md%20so%20I%20can%20ask%20questions%20about%20it." target="_blank" rel="noopener noreferrer"
+                       class="md-actions-item" role="menuitem" title="Open this page in Claude">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>
+                        <span class="label">Open in Claude</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    
+
+    <h1 id="upgrading-from-v5-to-v6">Upgrading from v5 to v6</h1>
+<p>Version 6 requires PHP 8.3 or newer.
+In your <code>composer.json</code>, require <code>"dotkernel/dot-mail": "^6.0"</code> and run <code>composer update dotkernel/dot-mail</code>.</p>
+<p>Then go through the sections below. The <a href="#breaking-changes">table of breaking changes</a> lists every change that can affect your code.</p>
+<h2 id="moving-the-services-under-services">Moving the services under <code>services</code></h2>
+<p>Mail services are now configured under <code>dot_mail.services</code>. The <code>log</code> key stays where it is.</p>
+<p>Before:</p>
+<pre class="highlight"><code class="language-php">return [
+    'dot_mail' =&gt; [
+        'default' =&gt; [
+            'message_options' =&gt; [/* ... */],
+            'transport'       =&gt; 'esmtp',
+            'smtp_options'    =&gt; [/* ... */],
+        ],
+        'log'     =&gt; [
+            'sent' =&gt; getcwd() . '/log/mail/sent.log',
+        ],
+    ],
+];</code></pre>
+<p>After:</p>
+<pre class="highlight"><code class="language-php">return [
+    'dot_mail' =&gt; [
+        'services' =&gt; [
+            'default' =&gt; [
+                'message_options' =&gt; [/* ... */],
+                'transport'       =&gt; 'esmtp',
+                'smtp_options'    =&gt; [/* ... */],
+            ],
+        ],
+        'log'      =&gt; [
+            'sent' =&gt; getcwd() . '/log/mail/sent.log',
+        ],
+    ],
+];</code></pre>
+<p>A configuration in the old layout fails with: <code>Mail service "default" must be configured under "dot_mail.services"</code>.
+Compare with the new <code>config/mail.global.php.dist</code>.</p>
+<h2 id="replacing-the-abstract-factories">Replacing the abstract factories</h2>
+<p><code>Dot\Mail\Factory\AbstractMailFactory</code>, <code>MailServiceAbstractFactory</code> and <code>MailOptionsAbstractFactory</code> were removed, together with the <code>abstract_factories</code> entry of the <code>ConfigProvider</code>.
+The new <code>MailServiceFactory</code> and <code>MailOptionsFactory</code> are plain PSR-11 factories, so <code>dot-mail</code> no longer requires <code>laminas/laminas-servicemanager</code>.</p>
+<p>The <code>ConfigProvider</code> registers <code>dot-mail.service.default</code> and <code>dot-mail.options.default</code>. If you only use the default service, there is nothing to change.</p>
+<p>Every other mail service has to be registered. Before, the abstract factory resolved any <code>dot-mail.service.&lt;name&gt;</code> configured under <code>dot_mail</code>:</p>
+<pre class="highlight"><code class="language-php">$newsletter = $container-&gt;get('dot-mail.service.newsletter');</code></pre>
+<p>After, register the key with the factory, then get it as before:</p>
+<pre class="highlight"><code class="language-php">return [
+    'dependencies' =&gt; [
+        'factories' =&gt; [
+            'dot-mail.service.newsletter' =&gt; \Dot\Mail\Factory\MailServiceFactory::class,
+            // only if you get the options themselves from the container:
+            'dot-mail.options.newsletter' =&gt; \Dot\Mail\Factory\MailOptionsFactory::class,
+        ],
+    ],
+];</code></pre>
+<p>If your own code listed one of the removed classes, for example in an <code>abstract_factories</code> configuration, remove that entry.</p>
+<h2 id="sending">Sending</h2>
+<p>Set the recipients, subject, body and attachments before every <code>send()</code>: the service restores the configured defaults after each attempt.</p>
+<p><code>send()</code> never returns an invalid result. Replace checks of <code>isValid()</code> with a <code>try</code>/<code>catch</code>:</p>
+<pre class="highlight"><code class="language-php">use Dot\Mail\Exception\MailException;
+
+try {
+    $this-&gt;mailService-&gt;send();
+} catch (MailException $exception) {
+    error_log($exception-&gt;getPrevious()?-&gt;getMessage() ?? $exception-&gt;getMessage());
+}</code></pre>
+<h2 id="breaking-changes">Breaking changes</h2>
+<div class="table-responsive"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Services under <code>dot_mail.services</code></td>
+<td><code>InvalidArgumentException</code>: <code>Mail service "default" must be configured under "dot_mail.services"</code></td>
+<td>Move each service block under <code>services</code>; keep <code>log</code> where it is</td>
+</tr>
+<tr>
+<td>Abstract factories removed</td>
+<td>Service not found for <code>dot-mail.service.&lt;name&gt;</code> other than <code>default</code>; class not found for <code>MailServiceAbstractFactory</code></td>
+<td>Register <code>'dot-mail.service.&lt;name&gt;' =&gt; MailServiceFactory::class</code></td>
+</tr>
+<tr>
+<td><code>send()</code> resets after each attempt</td>
+<td>A second email has no recipients, subject or body</td>
+<td>Set them before every <code>send()</code></td>
+</tr>
+<tr>
+<td><code>send()</code> throws instead of returning an invalid result</td>
+<td><code>isValid()</code> checks are never <code>false</code></td>
+<td>Catch <code>MailException</code></td>
+</tr>
+<tr>
+<td><code>send()</code> handles <code>Throwable</code>; <code>ResultInterface</code>, <code>MailResult</code> and <code>createMailResultFromException()</code> use <code>Throwable</code></td>
+<td>Your implementation of <code>ResultInterface</code> fails to load</td>
+<td>Change <code>Exception</code> to <code>Throwable</code> in it</td>
+</tr>
+<tr>
+<td>Post-send listener exceptions propagate</td>
+<td>An exception reaches the caller after the email was sent</td>
+<td>Catch it in the listener or around <code>send()</code></td>
+</tr>
+<tr>
+<td>A missing attachment throws</td>
+<td><code>MailException</code> instead of a silently skipped file</td>
+<td>Check paths before <code>addAttachment()</code></td>
+</tr>
+<tr>
+<td>Attachment directory read at send time; dotfiles and dot-directories skipped</td>
+<td>Different attachments than before</td>
+<td>Move files the email needs out of hidden directories</td>
+</tr>
+<tr>
+<td><code>sendmail</code> is the default transport</td>
+<td>Mail goes through sendmail when <code>transport</code> is omitted</td>
+<td>Set <code>transport</code> explicitly</td>
+</tr>
+<tr>
+<td><code>esmtp</code> built from <code>smtp_options</code> instead of a DSN</td>
+<td><code>smtp_options.name</code> and <code>connection_time_limit</code> now take effect</td>
+<td>Check these values</td>
+</tr>
+<tr>
+<td>A transport object or service is used as given</td>
+<td>Your transport is no longer replaced</td>
+<td>Remove workarounds</td>
+</tr>
+<tr>
+<td>An empty body fails validation; empty <code>body.content</code> is not applied</td>
+<td><code>MailException</code>: <code>A message must have a text or an HTML part.</code></td>
+<td>Set a body</td>
+</tr>
+<tr>
+<td><code>setBody()</code> charset and <code>body.charset</code> are used</td>
+<td>A different <code>Content-Type</code> charset</td>
+<td>Pass the charset you need</td>
+</tr>
+<tr>
+<td><code>MailEvent::getResult()</code> returns <code>?ResultInterface</code></td>
+<td>Null access in a pre-send listener</td>
+<td>Check for <code>null</code></td>
+</tr>
+<tr>
+<td><code>MailServiceInterface::setBody()</code> accepts <code>string|AbstractPart</code></td>
+<td>Fatal error in your implementation of the interface</td>
+<td>Widen the parameter</td>
+</tr>
+<tr>
+<td><code>MailEvent</code> extends <code>Laminas\EventManager\Event</code> instead of <code>Dot\Event\Event</code></td>
+<td><code>instanceof Dot\Event\Event</code> is <code>false</code></td>
+<td>Check against <code>MailEvent</code> or <code>Laminas\EventManager\EventInterface</code></td>
+</tr>
+<tr>
+<td><code>Email::setSender()</code> parameter renamed from <code>$addresses</code> to <code>$address</code></td>
+<td>A named argument <code>addresses:</code> fails</td>
+<td>Use <code>address:</code> or a positional argument</td>
+</tr>
+<tr>
+<td><code>SmtpOptions::getName()</code> returns <code>?string</code>, <code>null</code> by default</td>
+<td>Type error in code expecting <code>string</code></td>
+<td>Handle <code>null</code></td>
+</tr>
+<tr>
+<td>An unconfigured mail service throws</td>
+<td><code>InvalidArgumentException</code>: <code>Mail service "&lt;name&gt;" is not configured under "dot_mail.services"</code></td>
+<td>Configure the service</td>
+</tr>
+<tr>
+<td>PHP 8.3 minimum</td>
+<td>Composer refuses to install</td>
+<td>Upgrade PHP</td>
+</tr>
+</tbody>
+</table></div>
+
+
+
+
+    <nav>
+    <ul class="list-unstyled page-nav row w-100 mt-5 mb-3 pt-5 pb-3">
+        
+        <li class="col text-nowrap text-md-start">
+            
+                <a rel="prev" class="page-nav__link page-nav__link--prev" href="../transports/">
+                    <i class="bi bi-chevron-left"></i>
+                    Transports
+                </a>
+            
+        </li>
+
+        
+        <li class="col text-nowrap text-md-end pe-0">
+            
+                <a rel="next" class="page-nav__link page-nav__link--next" href="../../v5/overview/">
+                    Overview
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            
+        </li>
+    </ul>
+</nav>
+
+
+
+                    
+                </div>
+
+                
+                
+                <div class="col-xl-2 d-none d-xl-block page_toc">
+                    
+    
+
+    
+    
+        <div class="toc">
+            <h6 class="toc__headline">On this page</h6>
+            <ul class="toc__list">
+            
+                <li class="toc__entry">
+                    <a href="#moving-the-services-under-services" class="toc__link nav-link">Moving the services under services</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#replacing-the-abstract-factories" class="toc__link nav-link">Replacing the abstract factories</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#sending" class="toc__link nav-link">Sending</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#breaking-changes" class="toc__link nav-link">Breaking changes</a>
+                </li>
+            
+            </ul>
+        </div>
+    
+
+                </div>
+                
+            </div>
+        </div>
+
+        
+        <footer class="dk-home-footer">
+    <div class="dk-home-footer__grid">
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Products</div>
+            <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+            <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+            <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+            <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Resources</div>
+            <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+            <a href="https://docs.dotkernel.org/headless-documentation/">Architecture</a>
+            <a href="https://www.dotkernel.com/dotkernel-packages-oss-lifecycle/">Packages Lifecycle</a>
+            <a href="https://docs.dotkernel.org/development/">WSL2 Dev Stack</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">More</div>
+            <a href="https://www.dotkernel.com/">Categories</a>
+            <a href="https://www.dotkernel.com/blog/">Blog</a>
+            <a href="https://github.com/orgs/dotkernel/discussions">Discussion</a>
+            <a href="https://www.dotkernel.com/about/">About</a>
+            <a href="https://www.dotkernel.com/contact/">Contact us</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Follow</div>
+            <a href="https://github.com/dotkernel" target="_blank">GitHub</a>
+            <a href="https://www.dotkernel.com/feed/" target="_blank">Dotkernel RSS Feed</a>
+            <div class="dk-home-footer__note">Open-source tooling supported by JetBrains.</div>
+        </div>
+    </div>
+
+    <div class="dk-home-footer__bottom">
+        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel Logo" width="112" height="21" style="opacity:.75" />
+        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine - for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
+        <div class="flex-grow-1"></div>
+        <div class="dk-home-footer__copyright">&#169; Copyright Dotkernel <span id="current-year"></span>. All rights reserved.</div>
+    </div>
+</footer>
+
+        <script>
+            let base_url = '../..',
+                project  = "packages",
+                siteName = 'dot-mail';
+        </script>
+        
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Search</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form role="form">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Search in dot-mail" id="mkdocs-search-query">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results"></div>
+            </div>
+        </div>
+    </div>
+</div>
+    </body>
+</html>

@@ -2,50 +2,74 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v4/configuration/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v4/installation/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v4/overview/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v4/transports/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v4/usage/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v5/configuration/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v5/installation/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v5/overview/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v5/transports/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v5/upgrade-v4-to-v5/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-mail/v5/usage/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-mail/v6/configuration/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-mail/v6/installation/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-mail/v6/overview/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-mail/v6/transports/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-mail/v6/upgrade-v5-to-v6/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-mail/v6/usage/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
 </urlset>
