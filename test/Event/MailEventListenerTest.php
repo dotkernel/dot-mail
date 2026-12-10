@@ -6,7 +6,6 @@ namespace DotTest\Mail\Event;
 
 use Dot\Mail\Event\MailEventListenerAwareTrait;
 use Dot\Mail\Event\MailEventListenerInterface;
-use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\TestCase;
 use ReflectionException;
 use ReflectionObject;
@@ -14,7 +13,6 @@ use ReflectionObject;
 class MailEventListenerTest extends TestCase
 {
     /**
-     * @throws Exception
      * @throws ReflectionException
      */
     public function testListenerDetachingAndClearing(): void
@@ -42,5 +40,23 @@ class MailEventListenerTest extends TestCase
         $trait->clearListeners();
         $listeners = $listenersProperty->getValue($trait);
         $this->assertEmpty($listeners);
+    }
+
+    /**
+     * @throws ReflectionException
+     */
+    public function testDetachingUnknownListenerKeepsOthers(): void
+    {
+        $trait    = new class {
+            use MailEventListenerAwareTrait;
+        };
+        $attached = $this->createStub(MailEventListenerInterface::class);
+        $unknown  = $this->createStub(MailEventListenerInterface::class);
+
+        $trait->attachListener($attached);
+        $trait->detachListener($unknown);
+
+        $listenersProperty = (new ReflectionObject($trait))->getProperty('listeners');
+        $this->assertSame([$attached], $listenersProperty->getValue($trait));
     }
 }
