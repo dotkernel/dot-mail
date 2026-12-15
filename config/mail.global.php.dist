@@ -10,7 +10,7 @@ return [
      */
     'dot_mail' => [
         // option to log the SENT emails
-        'log'      => [
+        'log' => [
             'sent' => getcwd() . '/log/mail/sent.log',
         ],
         //the mail services, indexed by service name
